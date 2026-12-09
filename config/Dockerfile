@@ -1,5 +1,5 @@
 FROM nginx:stable AS nginx
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-FROM redis:latest@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96 AS redis
+FROM redis:latest@sha256:388ac71aef2483ab383a2efe3dfc8bbb1f746339e5239382969b35070b73d00b AS redis
 COPY redis.conf /usr/local/etc/redis/redis.conf
