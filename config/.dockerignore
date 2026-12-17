@@ -2,3 +2,4 @@
 !Dockerfile
 !nginx.conf
 !redis.conf
+!settings_fitness.py
