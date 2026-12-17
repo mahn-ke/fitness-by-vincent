@@ -1,5 +1,5 @@
 # Settings the image's settings.main doesn't read from the environment.
-# Mounted into the web container as settings/fitness.py.
+# Copied into the web image as settings/fitness.py (config/Dockerfile).
 
 from settings.main import *  # noqa: F403
 

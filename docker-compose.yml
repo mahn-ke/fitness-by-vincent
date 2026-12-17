@@ -7,7 +7,8 @@
 
 services:
   web:
-    image: docker.io/wger/server:2.7.0@sha256:1c5789b93bfe5eed0b7287255782d9177027b255de2b22b59f511a693a48db04
+    # wger plus config/settings_fitness.py, built from config/Dockerfile
+    image: ghcr.io/mahn-ke/fitness-by-vincent/web:latest
     depends_on:
       db:
         condition: service_healthy
@@ -39,7 +40,6 @@ services:
     volumes:
       - static:/home/wger/static
       - media:/home/wger/media
-      - ./config/settings_fitness.py:/home/wger/src/settings/fitness.py:ro
     expose:
       - 8000
     logging:

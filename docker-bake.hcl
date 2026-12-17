@@ -1,5 +1,5 @@
 group "default" {
-  targets = ["nginx", "redis", "powersync", "app"]
+  targets = ["web", "nginx", "redis", "powersync", "app"]
 }
 
 target "_common" {
@@ -7,6 +7,13 @@ target "_common" {
   labels = {
     "org.opencontainers.image.source" = "https://github.com/mahn-ke/fitness-by-vincent"
   }
+}
+
+target "web" {
+  inherits = ["_common"]
+  context = "config"
+  target = "web"
+  tags = ["ghcr.io/mahn-ke/fitness-by-vincent/web:latest"]
 }
 
 target "nginx" {
