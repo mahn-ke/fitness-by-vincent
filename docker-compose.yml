@@ -8,7 +8,7 @@
 services:
   web:
     # wger plus config/settings_fitness.py, built from config/Dockerfile
-    image: ghcr.io/mahn-ke/fitness-by-vincent/web:latest
+    image: ghcr.io/mahn-ke/fitness-by-vincent/web:latest@sha256:e8958569354556f670f2fb1498780c05747bda6a0ecd266eeb6d9f4e45ba3326
     depends_on:
       db:
         condition: service_healthy
@@ -117,7 +117,7 @@ services:
     restart: "no"
 
   powersync:
-    image: ghcr.io/mahn-ke/fitness-by-vincent/powersync:latest
+    image: ghcr.io/mahn-ke/fitness-by-vincent/powersync:latest@sha256:44343959cf8688a665ade181d9e793872505226c60b9e4247a3c75ed9c12e15c
     command: ["start", "-r", "unified"]
     env_file:
       - ./config/prod.env
@@ -151,7 +151,7 @@ services:
   app:
     # Published by the deploy workflow from docker-bake.hcl; a local build would
     # never be rebuilt, the deploy runs compose without --build
-    image: ghcr.io/mahn-ke/fitness-by-vincent/app:latest
+    image: ghcr.io/mahn-ke/fitness-by-vincent/app:latest@sha256:a94ccf29e40319caf38494299f7cf625e762539a8ddcd757c4d06f8dddccf709
     depends_on:
       - web
     environment:
@@ -170,7 +170,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: ghcr.io/mahn-ke/fitness-by-vincent/nginx:latest
+    image: ghcr.io/mahn-ke/fitness-by-vincent/nginx:latest@sha256:1d834a82ea047b54aa98b4fcf7a2fd7a838036659400b55e6a3cca3a1369591d
     labels:
       com.mahn-ke.config-revision: equipment-v1
     depends_on:
@@ -191,7 +191,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: docker.io/postgres:15-alpine
+    image: docker.io/postgres:15-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     command: ["postgres", "-c", "wal_level=logical"]
     environment:
       - POSTGRES_USER=wger
@@ -216,7 +216,7 @@ services:
     restart: unless-stopped
 
   cache:
-    image: ghcr.io/mahn-ke/fitness-by-vincent/redis:latest
+    image: ghcr.io/mahn-ke/fitness-by-vincent/redis:latest@sha256:c6da5690c8ea94afe8f17fd720c1f30dcdb83120ca061db489915055c65526b2
     expose:
       - 6379
     logging:
