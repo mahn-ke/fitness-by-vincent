@@ -1,2 +1,2 @@
-FROM journeyapps/powersync-service:latest
+FROM journeyapps/powersync-service:latest@sha256:c08305a4f413291589de54b1b0ab08dcf41cac8eeb6bb07c81713271f65db62d
 COPY powersync.yaml sync_rules.yaml /config/
