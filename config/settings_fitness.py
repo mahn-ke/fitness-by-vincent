@@ -14,3 +14,14 @@ SESSION_COOKIE_AGE = REFRESH_TOKEN_LIFETIME_HOURS * 3600  # noqa: F405
 # session. The session is still saved and extended on every refresh, and a
 # logout still invalidates the token by ending the session it is bound to.
 HEADLESS_JWT_ROTATE_REFRESH_TOKEN = False
+
+# Serve the REST API as JSON only, without DRF's browsable HTML API. Its filter
+# forms render a <select> holding every row of a filtered foreign key, and
+# /api/v2/ingredientweightunit/ and /api/v2/ingredient-image/ filter on the
+# ingredient (about 3 million rows). A crawler opening those pages in HTML on
+# 2026-12-17 grew web from 0.4 to 9 GB in ten minutes and froze the Docker VM.
+# The apps and the web UI request JSON; the API docs under /api/v2/schema/ are
+# rendered by drf-spectacular and keep working.
+REST_FRAMEWORK['DEFAULT_RENDERER_CLASSES'] = (  # noqa: F405
+    'rest_framework.renderers.JSONRenderer',
+)

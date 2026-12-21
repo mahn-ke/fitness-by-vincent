@@ -54,8 +54,9 @@ services:
       start_period: 300s
       retries: 5
     restart: unless-stopped
-    # A runaway request (meta-webindexer on /api/v2, 2026-12-17) grew this to 9 GB and froze the whole
-    # Docker VM; at the limit only this container is OOM-killed and restarted. Normal use is ~0.5 GB.
+    # A crawler opening the browsable API (meta-webindexer on /api/v2, 2026-12-17) grew this to 9 GB
+    # and froze the whole Docker VM; settings_fitness.py now serves the API as JSON only. The limit
+    # stays as a backstop: only this container is OOM-killed and restarted. Normal use is ~0.5 GB.
     mem_limit: 2g
 
   powersync_setup:
