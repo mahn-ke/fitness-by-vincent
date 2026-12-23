@@ -171,7 +171,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: ghcr.io/mahn-ke/fitness-by-vincent/nginx:latest@sha256:139f7003d6d5bf49d8d643e6a7649868097405c45a70480e0bf38fe273901f87
+    image: ghcr.io/mahn-ke/fitness-by-vincent/nginx:latest@sha256:6e744f0793fbde9b35499ca961f787d47f861368bf10e641a88e2de099d6f5a0
     labels:
       com.mahn-ke.config-revision: equipment-v1
     depends_on:
