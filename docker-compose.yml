@@ -152,7 +152,7 @@ services:
   app:
     # Published by the deploy workflow from docker-bake.hcl; a local build would
     # never be rebuilt, the deploy runs compose without --build
-    image: ghcr.io/mahn-ke/fitness-by-vincent/app:latest@sha256:659183b667c1f2aa66cf2a2084630a4ef263b81ec0e168b54da39d3359752e52
+    image: ghcr.io/mahn-ke/fitness-by-vincent/app:latest@sha256:4edcb81b1b742a7b0d2f5966bc89ea71a2baaba26892975ec217342610a10e4e
     depends_on:
       - web
     environment:
