@@ -267,6 +267,10 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15m
+    # The worker leaks about 75 MB a day (150 MB after a start, 1.5 GB after two weeks). At the limit
+    # only it is OOM-killed and restarted, about every 11 days; without swap, so it doesn't fill the VM's.
+    mem_limit: 1g
+    memswap_limit: 1g
 
   celery_beat:
     image: docker.io/wger/server:2.7.0@sha256:1c5789b93bfe5eed0b7287255782d9177027b255de2b22b59f511a693a48db04
